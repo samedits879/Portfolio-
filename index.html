@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samar Siddiqui | UI/UX Architect & Video Creator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #c084fc;
+            --accent-dark: #7e22ce;
+            --bg: #050505;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-main: #ffffff;
+            --text-muted: #a1a1aa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        /* --- Global Backgrounds --- */
+        .page-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: 
+                radial-gradient(circle at 20% 30%, #1e1b4b 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, #312e81 0%, transparent 40%);
+            opacity: 0.4;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: #fff;
+            text-decoration: none;
+        }
+        .logo span { color: var(--accent); }
+
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 0 8%;
+            overflow: hidden;
+            background: url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(5,5,5,0.4), var(--bg));
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 10vw, 6.5rem);
+            font-weight: 800;
+            line-height: 0.9;
+            letter-spacing: -4px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            display: block;
+            background: linear-gradient(to right, var(--accent), #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- Buttons --- */
+        .btn-group { display: flex; gap: 15px; justify-content: center; }
+        .btn {
+            padding: 16px 32px;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+            font-size: 0.95rem;
+        }
+        .btn-main {
+            background: var(--accent);
+            color: #000;
+        }
+        .btn-main:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 40px rgba(192, 132, 252, 0.4);
+        }
+        .btn-outline {
+            border: 1px solid var(--glass-border);
+            color: #fff;
+            backdrop-filter: blur(10px);
+        }
+        .btn-outline:hover { background: var(--glass); transform: scale(1.05); }
+
+        /* --- Section Styling --- */
+        section {
+            padding: 100px 8%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header { margin-bottom: 60px; }
+        .section-header span {
+            color: var(--accent);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+        .section-header h2 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: -2px;
+            margin-top: 10px;
+        }
+
+        /* --- Web Project Cards --- */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+        }
+
+        .project-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            overflow: hidden;
+            transition: 0.5s;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.05);
+        }
+
+        /* Scrolling Site Preview Effect */
+        .browser-mockup {
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+            border-bottom: 1px solid var(--glass-border);
+            position: relative;
+        }
+        
+        .browser-header {
+            height: 25px;
+            background: #1a1a1a;
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            gap: 5px;
+        }
+        .dot { width: 6px; height: 6px; border-radius: 50%; background: #444; }
+
+        .site-preview {
+            width: 100%;
+            height: 800px; /* Long height for scroll effect */
+            background-size: cover;
+            background-position: top center;
+            transition: transform 6s ease-in-out;
+        }
+        .project-card:hover .site-preview {
+            transform: translateY(calc(-100% + 300px));
+        }
+
+        .project-info { padding: 30px; }
+        .project-info h3 { font-size: 1.5rem; margin-bottom: 10px; }
+        .project-info p { color: var(--text-muted); font-size: 0.95rem; }
+
+        /* --- Video Work --- */
+        .video-reel {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), 
+                        url('https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?q=80&w=2070&auto=format&fit=crop');
+            background-attachment: fixed;
+            background-size: cover;
+            border-radius: 40px;
+            padding: 80px;
+            margin: 100px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .video-container {
+            width: 100%;
+            max-width: 800px;
+            aspect-ratio: 16/9;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+            border: 1px solid var(--glass-border);
+        }
+        .video-container video { width: 100%; height: 100%; object-fit: cover; }
+
+        /* --- Pricing --- */
+        .pricing-wrap {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        .price-box {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            padding: 50px;
+            border-radius: 40px;
+            transition: 0.4s;
+        }
+        .price-box:hover { border-color: var(--accent); background: rgba(255,255,255,0.05); }
+        .price-box h4 { font-size: 1.2rem; color: var(--accent); margin-bottom: 20px; }
+        .price-box .cost { font-size: 3rem; font-weight: 800; margin-bottom: 30px; }
+        .price-box ul { list-style: none; margin-bottom: 40px; }
+        .price-box li { color: var(--text-muted); margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .price-box li::before { content: "✔"; color: var(--accent); font-weight: bold; }
+
+        /* --- Contact --- */
+        .contact-card {
+            background: linear-gradient(135deg, var(--accent-dark), #4c1d95);
+            padding: 100px 40px;
+            border-radius: 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .contact-card h2 { font-size: clamp(2rem, 5vw, 4rem); margin-bottom: 20px; }
+        .socials { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-top: 40px; }
+        .social-pill {
+            padding: 12px 30px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .social-pill:hover { background: #fff; color: #000; transform: translateY(-5px); }
+
+        footer {
+            padding: 60px 8%;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--glass-border);
+            margin-top: 100px;
+        }
+
+        /* --- Mobile --- */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 3.5rem; letter-spacing: -2px; }
+            .video-reel { padding: 40px 20px; }
+            .project-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-bg"></div>
+
+    <nav>
+        <a href="#" class="logo">SAMAR<span>.</span></a>
+        <div class="nav-links">
+            <a href="#web-work">Web Design</a>
+            <a href="#video-work">Video Work</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1><span>Elite Web</span> Designer</h1>
+            <p>I build high-converting digital architectures and cinematic visual experiences that turn attention into revenue.</p>
+            <div class="btn-group">
+                <a href="#web-work" class="btn btn-main">See Projects</a>
+                <a href="#contact" class="btn btn-outline">Start Project</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- WEB DESIGN SECTION -->
+    <section id="web-work">
+        <div class="section-header">
+            <span>Portfolio</span>
+            <h2>Digital Architecture</h2>
+        </div>
+
+        <div class="project-grid">
+            <!-- Project 1: Dark Modern -->
+            <div class="project-card">
+                <div class="browser-mockup">
+                    <div class="browser-header">
+                        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+                    </div>
+                    <div class="site-preview" style="background-image: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=2070&auto=format&fit=crop');"></div>
+                </div>
+                <div class="project-info">
+                    <h3>Nexus SaaS Platform</h3>
+                    <p>A full-stack UI/UX overhaul for a fintech application focusing on data visualization and accessibility.</p>
+                </div>
+            </div>
+
+            <!-- Project 2: Luxury Minimalist -->
+            <div class="project-card">
+                <div class="browser-mockup">
+                    <div class="browser-header">
+                        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+                    </div>
+                    <div class="site-preview" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015&auto=format&fit=crop');"></div>
+                </div>
+                <div class="project-info">
+                    <h3>Aura Jewelry Store</h3>
+                    <p>Minimalist e-commerce design with luxury animations and a seamless checkout experience.</p>
+                </div>
+            </div>
+
+            <!-- Project 3: Modern Business -->
+            <div class="project-card">
+                <div class="browser-mockup">
+                    <div class="browser-header">
+                        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+                    </div>
+                    <div class="site-preview" style="background-image: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2070&auto=format&fit=crop');"></div>
+                </div>
+                <div class="project-info">
+                    <h3>Growth Engine Agency</h3>
+                    <p>High-conversion landing page for a digital marketing agency with interactive service modules.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIDEO REEL SECTION -->
+    <section id="video-work" style="padding-top: 0;">
+        <div class="video-reel">
+            <div class="section-header" style="text-align: center;">
+                <span style="color: #fff; opacity: 0.6;">Visual Storytelling</span>
+                <h2 style="margin-bottom: 30px;">Cinematic Editing</h2>
+            </div>
+            
+            <div class="video-container">
+                <video controls poster="https://images.unsplash.com/photo-1492691523567-30730d45d655?q=80&w=2070&auto=format&fit=crop">
+                    <source src="Kabhi aisa bhi ho ru baru tum baitho 🤧🥀❤️_🩹.......#abdullahpurkadevdas #bilalabbaskhan #osahi.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <p style="margin-top: 30px; max-width: 600px; color: var(--text-muted);">
+                Specializing in mood-driven edits, color grading, and viral short-form content that captures the audience in the first 3 seconds.
+            </p>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing">
+        <div class="section-header">
+            <span>Investments</span>
+            <h2>Select a Plan</h2>
+        </div>
+        <div class="pricing-wrap">
+            <div class="price-box">
+                <h4>Web Core</h4>
+                <div class="cost">₹4,999<span>+</span></div>
+                <ul>
+                    <li>Modern Landing Page</li>
+                    <li>SEO Optimized</li>
+                    <li>Responsive Design</li>
+                    <li>2 Revisions</li>
+                </ul>
+                <a href="#contact" class="btn btn-outline" style="width: 100%; display: block; text-align: center;">Choose Core</a>
+            </div>
+
+            <div class="price-box" style="border-color: var(--accent); background: rgba(192, 132, 252, 0.05);">
+                <h4>Full Brand</h4>
+                <div class="cost">₹9,999<span>+</span></div>
+                <ul>
+                    <li>Multi-page Website</li>
+                    <li>Custom Video Reel</li>
+                    <li>Advanced Animations</li>
+                    <li>Priority Support</li>
+                    <li>Unlimited Revisions</li>
+                </ul>
+                <a href="#contact" class="btn btn-main" style="width: 100%; display: block; text-align: center;">Choose Brand</a>
+            </div>
+
+            <div class="price-box">
+                <h4>Edit Pro</h4>
+                <div class="cost">₹999<span>/edit</span></div>
+                <ul>
+                    <li>Viral Reel/TikTok</li>
+                    <li>Advanced Color Grade</li>
+                    <li>Sound FX & Music</li>
+                    <li>Subtitles Included</li>
+                </ul>
+                <a href="#contact" class="btn btn-outline" style="width: 100%; display: block; text-align: center;">Choose Edit</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="contact-card">
+            <h2>Ready to start your<br>Digital Evolution?</h2>
+            <p>I am currently accepting new projects. Let's create something timeless.</p>
+            <div class="socials">
+                <a href="https://youtube.com/@samar8798" target="_blank" class="social-pill">YouTube</a>
+                <a href="https://www.instagram.com/samedits879" target="_blank" class="social-pill">Instagram</a>
+                <a href="mailto:hello@samarsiddiqui.com" class="social-pill">Email Me</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Samar Siddiqui &bull; Website Designer & Video Architect &bull; Design by Visuals First</p>
+    </footer>
+
+    <script>
+        // Smooth reveal on scroll logic
+        const observerOptions = { threshold: 0.15 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.project-card, .price-box, .section-header, .video-reel').forEach(el => {
+            el.style.opacity = "0";
+            el.style.transform = "translateY(30px)";
+            el.style.transition = "all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1)";
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
+
